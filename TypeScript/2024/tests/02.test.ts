@@ -1,5 +1,5 @@
 import { Report } from '../02/reports';
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'vitest';
 
 describe('Day 02', () => {
   const lines = [

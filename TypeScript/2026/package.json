@@ -1,5 +1,5 @@
 {
-  "name": "aoc2025",
+  "name": "aoc2026",
   "version": "1.0.0",
   "description": "Advent of Code 2025 NodeJS solutions",
   "main": "index.js",
@@ -26,8 +26,5 @@
   },
   "dependencies": {
     "progress": "^2.0.3"
-  },
-  "allowScripts": {
-    "@parcel/watcher@2.6.0": true
   }
 }

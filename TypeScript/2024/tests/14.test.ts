@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'vitest';
 import { RobotMap } from '../14/robotMap';
 
 describe('Day 14', () => {
