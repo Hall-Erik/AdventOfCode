@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "start": "ts-node index.ts"
   },
   "author": "Erik Hall",
   "license": "ISC",

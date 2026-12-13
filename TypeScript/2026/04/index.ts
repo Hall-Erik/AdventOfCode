@@ -1,7 +1,7 @@
 import { readLines } from '../common/file';
 import { Barcode } from './barcode';
 
-async function main() {
+export async function day04() {
   const lines = await readLines(`${__dirname}/input.txt`);
   const totalCost = lines
     .map((l) => fixCode(l))
@@ -16,5 +16,3 @@ function fixCode(line: string): number {
   const cost = barcode.produceCode();
   return cost;
 }
-
-main();
