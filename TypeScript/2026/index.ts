@@ -3,6 +3,9 @@ import { day02 } from './02';
 import { day03 } from './03';
 import { day04 } from './04';
 import { day05 } from './05';
+import { day06 } from './06';
+
+import { day09 } from './09';
 
 async function main() {
   console.log('2026');
@@ -11,6 +14,9 @@ async function main() {
   await printDay('03', day03);
   await printDay('04', day04);
   await printDay('05', day05);
+  await printDay('06', day06);
+
+  await printDay('09', day09);
 }
 
 async function printDay(day: string, cb: Function) {

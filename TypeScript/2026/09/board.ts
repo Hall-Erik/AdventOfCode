@@ -2,22 +2,109 @@ export class Board {
   private readonly board: string[][] = [];
   private readonly h: number;
   private readonly w: number;
+  private readonly visitable: number;
 
   public constructor(lines: string[]) {
     this.h = lines.length;
     this.w = lines[0].length;
+    let vbl = 0;
     for (let y = 0; y < this.h; y++) {
       const line = lines[y];
       const row: string[] = [];
       this.board[y] = row;
 
       for (let x = 0; x < this.w; x++) {
-        row[x] = line[x];
+        const char = line[x];
+        row[x] = char;
+        if (char !== '#') vbl++;
+      }
+    }
+    this.visitable = vbl;
+  }
+
+  public decude() {
+    let changes = true;
+    while (changes) {
+      changes = false;
+      for (let y = 0; y < this.board.length; y++) {
+        for (let x = 0; x < this.board[0].length; x++) {
+          if (this.board[y][x] === '.') {
+            const opts = this.possibleTiles(x, y);
+            if (opts.length === 1) {
+              this.board[y][x] = opts[0];
+              changes = true;
+            }
+          }
+        }
       }
     }
   }
 
+  public getCost(): number {
+    let total = 0;
+    for (let y = 0; y < this.board.length; y++) {
+      for (let x = 0; x < this.board[0].length; x++) {
+        const c = this.board[y][x];
+        total += this.getBase(c) * this.getFactor(x, y);
+      }
+    }
+    return total;
+  }
+
+  public getFullCost(x: number, y: number, v: Set<string> = new Set()): number {
+    const visited = new Set(v);
+    console.log(`${this}`);
+    visited.add(`${x},${y}`);
+    const opts = this.possibleTiles(x, y);
+    if (visited.size === this.visitable) {
+      return this.getBase(opts[0]) * this.getFactor(x, y);
+    }
+    let canChange = this.board[y][x] === '.';
+    for (const opt of opts) {
+      if (canChange) this.board[y][x] = opt;
+      for (const [dx, dy] of this.possibleNeighbors(x, y, opt)) {
+        if (!visited.has(`${dx},${dx}`)) {
+          const next = this.getFullCost(dx, dy, visited);
+          if (!Number.isNaN(next)) {
+            return this.getBase(opt) * this.getFactor(x, y) + next;
+          }
+        }
+      }
+    }
+    if (canChange) this.board[y][x] = '.';
+    return NaN;
+  }
+
+  private possibleNeighbors(x: number, y: number, t: string): number[][] {
+    const n: number[][] = [];
+    switch (t) {
+      case '-':
+        n.push([x - 1, y], [x + 1, y]);
+        break;
+      case '|':
+        n.push([x, y - 1], [x, y + 1]);
+        break;
+      case 'F':
+        n.push([x + 1, y], [x, y + 1]);
+        break;
+      case 'J':
+        n.push([x, y - 1], [x - 1, y]);
+        break;
+      case '7':
+        n.push([x - 1, y], [x, y - 1]);
+        break;
+      case 'L':
+        n.push([x, y - 1], [x + 1, y]);
+        break;
+      default:
+        break;
+    }
+    return n;
+  }
+
   private possibleTiles(x: number, y: number): string[] {
+    const curr = this.board[y][x];
+    if (curr !== '.') return [curr];
     const opts: string[] = [];
     const topOpen: boolean =
       y > 0 && ['|', 'F', '7'].includes(this.board[y - 1][x]);
@@ -53,37 +140,6 @@ export class Board {
     return opts;
   }
 
-  public decude() {
-    let changes = true;
-    while (changes) {
-      changes = false;
-      for (let y = 0; y < this.board.length; y++) {
-        for (let x = 0; x < this.board[0].length; x++) {
-          if (this.board[y][x] === '.') {
-            const opts = this.possibleTiles(x, y);
-            if (opts.length === 1) {
-              this.board[y][x] = opts[0];
-              changes = true;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  public getCost(): number {
-    let total = 0;
-    for (let y = 0; y < this.board.length; y++) {
-      for (let x = 0; x < this.board[0].length; x++) {
-        const c = this.board[y][x];
-        const base: number = this.getBase(c);
-        const factor: number = 1 + y + 1000 * x;
-        total += base * factor;
-      }
-    }
-    return total;
-  }
-
   private getBase(char: string): number {
     switch (char) {
       case '|':
@@ -101,5 +157,17 @@ export class Board {
       default:
         return 0;
     }
+  }
+
+  private getFactor(x: number, y: number): number {
+    return 1 + y + 1000 * x;
+  }
+
+  private toString(): string {
+    let s = '';
+    for (let y = 0; y < this.h; y++) {
+      s += this.board[y].join('') + '\n';
+    }
+    return s;
   }
 }

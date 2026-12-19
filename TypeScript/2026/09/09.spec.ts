@@ -54,4 +54,19 @@ describe('Day 9', () => {
       expect(b.getCost()).to.equal(1853455);
     });
   });
+
+  describe.skip('Part 2', () => {
+    test('should deduce and full cost 662985', () => {
+      const b = new Board([
+        '...#..',
+        '......',
+        'F...F.',
+        'L..7..',
+        '......',
+        '...#..',
+      ]);
+      b.decude();
+      expect(b.getFullCost(0, 0)).to.equal(662985);
+    });
+  });
 });
